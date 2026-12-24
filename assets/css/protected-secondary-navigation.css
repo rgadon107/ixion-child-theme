@@ -15,8 +15,10 @@ html {
 	background-color: var(--brand-white-lime);
 	border-top: var(--border-medium);
 	border-bottom: var(--border-medium);
+	box-sizing: border-box;
 	margin-bottom: var(--section-margin);
 	padding: 0.75rem 1rem;
+	width: 100%;
 }
 
 .protected-secondary-nav__list {
@@ -65,10 +67,25 @@ html {
 
 /* Desktop Horizontal Layout (matches Ixion's 57.5625em navigation breakpoint) */
 @media screen and (min-width: 57.5625em) {
+	.protected-secondary-nav {
+		margin-left: 50%;
+		max-width: none;
+		padding: 0.75rem 1.25rem;
+		transform: translateX(-50%);
+		width: min(var(--site-width), calc(100vw - 3rem));
+	}
+
 	.protected-secondary-nav__list {
 		align-items: center;
 		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 0.75rem;
+		flex-wrap: nowrap;
+		gap: 0.5rem;
+		justify-content: center;
+	}
+
+	.entry-content .protected-secondary-nav__list a,
+	.protected-secondary-nav__list a {
+		padding: 0.5rem 0.75rem;
+		white-space: nowrap;
 	}
 }
