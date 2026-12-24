@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 - `/assets/css/protected-secondary-navigation.css`: Add styles for [protected_secondary_menu] shortcode to the child-theme.
 
+### Changed
+
+- `/assets/css/protected-secondary-navigation.css`:
+    - Added smooth scrolling and `scroll-margin-top` property to prevent in-page anchor targets from tucking flush against the top edge or the WP admin bar.
+    - Fixed color contrast on secondary nav menu list item.
+
 ### Corrections
 
 - Updated Changelog.md to edit earlier references to additions in `/functions.php` file.
@@ -158,7 +164,7 @@ This version update adds styles to the Awards Banquet webpage for fundraising an
 - `/assets/css/main-style.css`:
   - Add base styles for `.is-vertical-layout` on `.btn-group` container.
   - Add mobile media queries for the `a.wp-block-button__link` selectors to increase line height of label text and offset text-underline.
-- `.editorconfig`: Added this file to the child theme to prevent PHPStorm from adding tabs/spaces/newlines that break the parser in the Gutenberg editor.
+- `.editorconfig`: Added this file to the child theme to prevent PhpStorm from adding tabs/spaces/newlines that break the parser in the Gutenberg editor.
 
 ### Changed
 - `/style.css`: Increase child theme version number to `1.4.7`.
