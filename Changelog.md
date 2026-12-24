@@ -23,7 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 - `/assets/css/protected-secondary-navigation.css`:
     - Added smooth scrolling and `scroll-margin-top` property to prevent in-page anchor targets from tucking flush against the top edge or the WP admin bar.
+    - Added smooth scrolling and `scroll-margin-top` property to prevent in-page anchor targets from tucking flush against the top edge or the WP admin bar.
     - Fixed color contrast on secondary nav menu list item.
+    - Add media breakpoints to accommodate desktop navigation elememt list items.
 
 ### Corrections
 
