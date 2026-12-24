@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org).
 
-## [Version 1.6.1 - 2026-12-23](https://github.com/rgadon107/ixion-child-theme/pull/47)
+## [Version 1.6.1 - 2026-12-24](https://github.com/rgadon107/ixion-child-theme/pull/47)
 
 ### Added
 
@@ -21,8 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 ### Changed
 
-- `/assets/css/protected-secondary-navigation.css`:
-    - Added smooth scrolling and `scroll-margin-top` property to prevent in-page anchor targets from tucking flush against the top edge or the WP admin bar.
+- `/includes/shortcode-secondary-protected-navigation.php`:
     - Added smooth scrolling and `scroll-margin-top` property to prevent in-page anchor targets from tucking flush against the top edge or the WP admin bar.
     - Fixed color contrast on secondary nav menu list item.
     - Add media breakpoints to accommodate desktop navigation elememt list items.
