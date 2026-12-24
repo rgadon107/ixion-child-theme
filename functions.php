@@ -34,11 +34,15 @@ add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_frontend_scripts');
  *
  * @since 1.0.2
  * @since 1.3.4 Refactor enqueue_frontend_styles() to separate the enqueuing of scripts and styles.
+ * @since 1.6.1 Add new control statement and script to load stylesheet for 'ixion-child-protected-secondary-navigation'.
  * @return void
  */
 function enqueue_frontend_styles(): void    {
 
-    $scripts = [
+	$current_post = get_post();
+	$is_protected = ( $current_post instanceof \WP_Post ) && ! empty( $current_post->post_password );
+
+	$scripts = [
         'parent-style' => [
             'file'      => '/style.css',
             'deps'      => [],
@@ -75,6 +79,11 @@ function enqueue_frontend_styles(): void    {
             'deps'      => ['ixion-child-variables'],
             'condition' => true
         ],
+		'ixion-child-protected-secondary-navigation' => [
+			'file'      => '/assets/css/protected-secondary-navigation.css',
+			'deps'      => [ 'ixion-child-variables' ],
+			'condition' => $is_protected,
+		],
     ];
 
     foreach ($scripts as $handle => $config) {
@@ -176,14 +185,18 @@ function enqueue_block_editor_styles(): void {
 add_action( 'after_setup_theme', __NAMESPACE__ . '\\register_theme_features', 20 );
 
 /**
- * Register a custom color palette and link editor styles for the Block Editor.
+ * Register theme features, editor styles, custom color palette, and navigation menus.
  *
  * This function adds branded colors to the editor sidebar, enables editor-style
- * support, and enqueues the child-theme stylesheet to ensure the back-end
- * visually matches the front-end.
+ * support, enqueues the child-theme stylesheet to ensure the back-end
+ * visually matches the front-end, and registers the secondary navigation menu
+ * location for password-protected pages.
  *
  * @return void
- * @since 1.0.0
+ * @since 1.0.2 Initial release. Add theme-based color-customizations to the desktop and mobile navigation menus.
+ * @since 1.0.6 Add theme support for `/assets/css/main-style.css`.
+ * @since 1.0.7 Add theme support for responsive embeds (images, icons) passed into the footer.
+ * @since 1.6.1 Add 'Secondary Protected Menu` via `register_nav_menus()`.
  */
 function register_theme_features(): void   {
 
@@ -227,12 +240,20 @@ function register_theme_features(): void   {
 
     // 5. Enable responsive embedded content to maintain a proper aspect ratio across devices.
     add_theme_support( 'responsive-embeds' );
+
+	// 6. Register the secondary navigation menu location for password-protected member pages.
+	register_nav_menus(
+		array(
+			'secondary-protected' => esc_html__( 'Secondary Protected Menu', 'ixion-child' ),
+		)
+	);
 }
 
 /**
  * Load custom pattern registrations.
  */
 require_once get_stylesheet_directory() . '/includes/register-design-patterns.php';
+require_once get_stylesheet_directory() . '/includes/shortcode-secondary-protected-navigation.php';
 
 /**
  * Disable 'Content-Only Mode' isolation for unsynced patterns in WordPress 7.0.
