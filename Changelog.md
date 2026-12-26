@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org).
     - Fixed color contrast on secondary nav menu list item.
     - Add media breakpoints to accommodate desktop navigation elememt list items.
 
+- `/styles.css`: Updated child-theme version number to `1.6.1`.
+
 ### Corrections
 
 - Updated Changelog.md to edit earlier references to additions in `/functions.php` file.
