@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [Version 1.6.1 - 2026-12-26](https://github.com/rgadon107/ixion-child-theme/pull/47)
+
+### Added
+
+-`/functions.php`:
+    - Add 'Secondary Protected Menu' via `register_nav_menus()` in function `register_theme_features()`.
+    - Add secondary protected navigation shortcode module via `reqire_once`.
+    - Enqueue front-end styles for 'ixion-child-protected-secondary-navigation' via function `enqueue_frontend_styles()`.
+
+- `/includes/shortcode-secondary-protected-navigation.php`:
+    - Register the [protected_secondary_menu] shortcode, which renders the 'secondary-protected' nav menu location only after the visitor has authenticated with the page password.
+
+- `/assets/css/protected-secondary-navigation.css`: Add styles for [protected_secondary_menu] shortcode to the child-theme.
+
+### Changed
+
+- `/includes/shortcode-secondary-protected-navigation.php`:
+    - Added smooth scrolling and `scroll-margin-top` property to prevent in-page anchor targets from tucking flush against the top edge or the WP admin bar.
+    - Fixed color contrast on secondary nav menu list item.
+    - Add media breakpoints to accommodate desktop navigation elememt list items.
+
+- `/styles.css`: Updated child-theme version number to `1.6.1`.
+
+### Corrections
+
+- Updated Changelog.md to edit earlier references to additions in `/functions.php` file.
+
 ## [Version 1.6.0 - 2026-11-23](https://github.com/rgadon107/ixion-child-theme/pull/46)
 
 ### Changed
@@ -140,7 +167,7 @@ This version update adds styles to the Awards Banquet webpage for fundraising an
 - `/assets/css/main-style.css`:
   - Add base styles for `.is-vertical-layout` on `.btn-group` container.
   - Add mobile media queries for the `a.wp-block-button__link` selectors to increase line height of label text and offset text-underline.
-- `.editorconfig`: Added this file to the child theme to prevent PHPStorm from adding tabs/spaces/newlines that break the parser in the Gutenberg editor.
+- `.editorconfig`: Added this file to the child theme to prevent PhpStorm from adding tabs/spaces/newlines that break the parser in the Gutenberg editor.
 
 ### Changed
 - `/style.css`: Increase child theme version number to `1.4.7`.
@@ -452,9 +479,10 @@ WIP: FFF Show styles: Style the .event-schedule-header attribute.
 
 ## [Version 1.0.6 - 2026-03-05](https://github.com/rgadon107/ixion-child-theme/pull/7)
 ### Added
-- Enqueue CSS and JS files in `/functions.php` file.
-- Add `/patterns/monthly-event-group-home-page.php` file.
-- Add and enqueue `/assets/js/navigation-toggle.js` file to add `.is-open` class and toggle subnav menus on mobile.
+- `/functions.php`: Enqueue CSS and JS files via `enqueue_frontend_styles()` and `enqueue_frontend_scripts()`.
+- `/patterns/monthly-event-group-home-page.php`: Add file to child-theme.
+- `/assets/js/navigation-toggle.js`:
+    - Add and enqueue JavaScript file to add `.is-open` class and toggle subnav menus on mobile.
 
 ### Changed
 - Split `/style.css` file into multiple files:
